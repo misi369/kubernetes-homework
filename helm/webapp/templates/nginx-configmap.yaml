@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: {{ .Release.Namespace }}
+data:
+  index.html: |
+    <!DOCTYPE html>
+
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>DSPZ9C</title>
+    </head>
+    <body>
+        <h1>DSPZ9C</h1>
+        <h2>edited</h2>
+        <ul>
+            <li><a href="/api/message">Message</a></li>
+            <li><a href="/api/info">Info</a></li>
+            <li><a href="/api/compute">Compute</a></li>
+        </ul>
+    </body>
+
+    </html>
+  nginx.conf: |
+    server {
+        listen 80;
+        root /usr/share/nginx/html;
+
+        location /api/ {
+            proxy_pass http://python-backend:{{ .Values.python.service.port }};
+        }
+
+        location /health {
+            proxy_pass http://python-backend:{{ .Values.python.service.port }};
+        }
+    }
